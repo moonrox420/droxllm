@@ -1,0 +1,6 @@
+{
+  "name": "DroxLLM",
+  "description": "The definitive sovereign IDE interface for Ollama. Deep local directory scanning, high-performance chunked indexing, system prompt architect, and precision LLM parameter controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

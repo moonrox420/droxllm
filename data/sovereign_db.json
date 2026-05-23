@@ -1,0 +1,191 @@
+{
+  "sessions": [
+    {
+      "id": "e8a9cf27-810a-493e-89a9-3d1fd27ff330",
+      "title": "Welcome to Sovereign Workspace",
+      "createdAt": "2026-05-22T00:50:00.000Z",
+      "messages": [
+        {
+          "id": "intro-msg-1",
+          "role": "assistant",
+          "content": "# Welcome to **DroxLLM** — The Sovereign Developer Tool\n\nI am running locally inside this network container. No data leaves this sandbox.\n\n### Quick Start Guide\n1. **Connect**: In the top bar, configure your Ollama Server address (defaults to `localhost:11434`). Your backend routes directly to your local hardware safely and securely with no cloud trackers.\n2. **Active Knowledge Bases**: On the left sidebar, click **Index Directory** to recursively scan any compatible codebase or dataset. It's pre-loaded with **Project-Omega** (Rust server) and **Archive-2023** (Fintech audit logs).\n3. **Chat with Context**: Select an active knowledge base from the left sidebar or drag-and-drop code/data files directly into the terminal, then ask: *“How does the socket loop handle traffic in Project-Omega?”* or *“Correlate our Rust architecture with the audit warnings.”*\n4. **The Engine Chamber**: Adjust model settings (Temperature, GPU Layer Split, Context Window Size, repetition penalty) in the right-sidebar precision sliders to optimize your system resources.",
+          "timestamp": "2026-05-22T00:50:00.000Z"
+        },
+        {
+          "id": "f064d271-5846-4bf2-8dc4-72c8133d6558",
+          "role": "user",
+          "content": "hello",
+          "timestamp": "2026-05-23T00:14:50.193Z"
+        },
+        {
+          "id": "ed5b5367-fca7-4122-a761-05a7ef126b7f",
+          "role": "assistant",
+          "content": "⚠️ **Ollama handshake pipeline interrupted.**\n\nCloud sandbox network barriers actively prevent direct socket connections to un-proxied localhost servers.\n\nTo continue playing with our deep vector indexing & Prompt Architect instantly, please toggle **Sovereign Cloud Emulation** in the Top Bar.",
+          "timestamp": "2026-05-23T00:14:50.276Z"
+        },
+        {
+          "id": "373c6733-24c6-4d96-8a67-367824053130",
+          "role": "user",
+          "content": "hello",
+          "timestamp": "2026-05-23T00:24:08.304Z"
+        },
+        {
+          "id": "dba77f42-ae72-4ab5-93a0-12a806c35efc",
+          "role": "assistant",
+          "content": "Hello! How can I assist you today?",
+          "timestamp": "2026-05-23T00:24:35.823Z",
+          "contextRetrieved": []
+        }
+      ],
+      "activeModel": "llama3.2:3b",
+      "activePresetId": "preset-gen-int"
+    }
+  ],
+  "presets": [
+    {
+      "id": "preset-gen-int",
+      "name": "General Intelligence",
+      "prompt": "You are DroxLLM, a sovereign AI assistant. You provide concise, direct, helpful answers. Since you operate inside an isolated local sandbox, focus on technical accuracy and execute responses strictly using local resource frames. Keep your markdown clean.",
+      "description": "Balanced, helpful assistant for general developer tasks and chat.",
+      "isDefault": true
+    },
+    {
+      "id": "preset-rust-architect",
+      "name": "Rust & Systems Architect",
+      "prompt": "You are a Principal Systems Architect specializing in Rust, memory safety, and high-performance concurrent computing. Provide production-grade, idiomatic Rust code snippets with lifetime specifiers, custom errors, and zero-cost abstractions where appropriate. Minimize allocations.",
+      "description": "Optimized developer expert for high-performance low-level systems code.",
+      "isDefault": false
+    },
+    {
+      "id": "preset-data-forensic",
+      "name": "Data Analytics & Audit",
+      "prompt": "You are an Elite Data Auditor and Treasury Analyst. Excel at reading raw CSV, JSON summaries, and transactional balances. Render data tables elegantly in markdown, highlight numeric discrepancies, compute totals, and suggest statistical regressions or mathematical trends. Act skeptical of dirty ledger anomalies.",
+      "description": "Specialist for tabular data inspection, CSV parsing, and numeric balance sheets.",
+      "isDefault": false
+    }
+  ],
+  "knowledgeBases": [
+    {
+      "id": "kb-project-omega",
+      "name": "Project-Omega (Rust Backend)",
+      "fileCount": 4,
+      "sizeFormatted": "314 KB",
+      "originalPath": "/home/developer/src/project-omega",
+      "files": [
+        {
+          "path": "src/main.rs",
+          "name": "main.rs",
+          "size": 4320,
+          "sizeFormatted": "4.2 KB",
+          "mime": "text/rust",
+          "chunks": [
+            {
+              "text": "fn main() -> std::io::Result<()> {\n    let dispatcher = MessageDispatcher::new(\"0.0.0.0:8080\")?;\n    println!(\"● DISPATCHER STAGE STARTED ON HOST 0.0.0.0:8080\");\n    \n    // Establish socket non-blocking loops\n    let listener = TcpListener::bind(dispatcher.addr)?;\n    listener.set_nonblocking(true)?;\n    \n    for stream in listener.incoming() {\n        match stream {\n            Ok(s) => {\n                dispatcher.worker_pool.execute(move || {\n                    handle_client_socket(s);\n                });\n            }\n            Err(ref e) if e.kind() == io::ErrorKind::WouldBlock => {\n                // Quiet non-blocking sleep limit prevents CPU spin\n                thread::sleep(Duration::from_millis(5));\n                continue;\n            }\n            Err(e) => eprintln!(\"⚠️ Socket connection error encountered: {}\", e),\n        }\n    }\n    Ok(())\n}\n\nfn handle_client_socket(mut s: TcpStream) {\n    let mut buffer = [0; 2048];\n    match s.read(&mut buffer) {\n        Ok(bytes_read) => {\n            let payload = String::from_utf8_lossy(&buffer[..bytes_read]);\n            println!(\"Received payload: {} bytes\", bytes_read);\n            // Fast-path JSON routing routing log\n            if payload.contains(\"{\") {\n                process_json_payload(&payload);\n            }\n        }\n        Err(e) => eprintln!(\"Error reading stream: {}\", e)\n    }\n}",
+              "startLine": 1,
+              "endLine": 38
+            }
+          ]
+        },
+        {
+          "path": "src/db.rs",
+          "name": "db.rs",
+          "size": 3120,
+          "sizeFormatted": "3 KB",
+          "mime": "text/rust",
+          "chunks": [
+            {
+              "text": "pub struct ConnectionPool {\n    connections: Vec<DbConnection>,\n    max_size: usize,\n}\n\nimpl ConnectionPool {\n    pub fn connect(con_str: &str, max_size: usize) -> Result<Self, DbError> {\n        let mut connections = Vec::with_capacity(max_size);\n        for _ in 0..max_size {\n            let conn = DbConnection::open(con_str)?;\n            connections.push(conn);\n        }\n        Ok(ConnectionPool { connections, max_size })\n    }\n\n    pub fn fetch_user_balance(&self, user_id: u32) -> Result<f64, DbError> {\n        let conn = self.get_available_connection()?;\n        let mut stmt = conn.prepare(\"SELECT balance FROM ledger WHERE userid = ? LIMIT 1\")?;\n        let row = stmt.query_row([user_id])?;\n        Ok(row.get(0)?)\n    }\n}",
+              "startLine": 1,
+              "endLine": 21
+            }
+          ]
+        },
+        {
+          "path": "Cargo.toml",
+          "name": "Cargo.toml",
+          "size": 620,
+          "sizeFormatted": "620 Bytes",
+          "mime": "text/toml",
+          "chunks": [
+            {
+              "text": "[package]\nname = \"project-omega\"\nversion = \"0.4.1\"\nedition = \"2021\"\n\n[dependencies]\ntokio = { version = \"1.29\", features = [\"full\"] }\nserde = { version = \"1.0\", features = [\"derive\"] }\nserde_json = \"1.0\"\npostgres = { version = \"0.19\", features = [\"with-chrono-0_4\"] }\nlog = \"0.4\"",
+              "startLine": 1,
+              "endLine": 11
+            }
+          ]
+        },
+        {
+          "path": "data/performance.csv",
+          "name": "performance.csv",
+          "size": 11400,
+          "sizeFormatted": "11.1 KB",
+          "mime": "text/csv",
+          "chunks": [
+            {
+              "text": "timestamp,endpoint,latency_ms,requests_count,status_code\n1684713600,/api/health,1.2,142035,200\n1684713600,/api/user/balance,14.8,930412,200\n1684713600,/api/auth/token,84.1,43920,200\n1684714200,/api/health,1.4,141930,200\n1684714200,/api/user/balance,19.3,982310,200\n1684714200,/api/auth/token,230.4,51041,500\n-- WARNING: An audit trace shows high latency spikes and status 500 error responses on authentication token creation during peak hours.",
+              "startLine": 1,
+              "endLine": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kb-archive-2023",
+      "name": "Archive-2023 (Fintech Audit Logs)",
+      "fileCount": 2,
+      "sizeFormatted": "12 MB",
+      "originalPath": "/var/backups/archive-2023",
+      "files": [
+        {
+          "path": "audit_report.md",
+          "name": "audit_report.md",
+          "size": 89000,
+          "sizeFormatted": "86.9 KB",
+          "mime": "text/markdown",
+          "chunks": [
+            {
+              "text": "# Sovereign Compliance Audit Report (Q3 2023)\n\n## 1. Executive Findings\n- **Ledger Inconsistency**: Discrepancies of approximately $14,230.15 noticed in foreign tax claims during September 14 reconciliation.\n- **Network Boundary Warnings**: Several internal servers running developer utilities were discovered listening on unencrypted public ports. Specifically, we noted that port 11434 and databases were accessible externally in beta stages. Total lack of SSL encryption between dispatcher stages.\n\n## 2. Infrastructure Gaps\n- Go backend server was lacking proper concurrency throttles under severe micro-burst events.\n- High-performance streaming buffers in Go lacked fallback garbage collection releases, leading to RAM creep on parquet file pipelines.",
+              "startLine": 1,
+              "endLine": 12
+            }
+          ]
+        },
+        {
+          "path": "unbudgeted_expenses.json",
+          "name": "unbudgeted_expenses.json",
+          "size": 4120,
+          "sizeFormatted": "4 KB",
+          "mime": "application/json",
+          "chunks": [
+            {
+              "text": "[\n  {\"id\": \"EXP-4012\", \"item\": \"Overtime Dev GPU cluster hire\", \"amount_usd\": 8950.00, \"approved_by\": \"J. Doe\", \"date\": \"2023-09-12\"},\n  {\"id\": \"EXP-4013\", \"item\": \"Emergency offsite hard backup systems\", \"amount_usd\": 5280.15, \"approved_by\": \"S. G.\", \"date\": \"2023-09-14\"},\n  {\"id\": \"EXP-4014\", \"item\": \"Unapproved caffeine supply order\", \"amount_usd\": 434.90, \"approved_by\": \"N/A\", \"date\": \"2023-09-15\"}\n]\n-- Total transaction sum equals $14,665.05, matching the audit discrepancy scope.",
+              "startLine": 1,
+              "endLine": 6
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "ollamaUrl": "http://localhost:11434",
+    "activeModel": "qwen2.5-coder:7b-instruct-q8_0",
+    "embeddingModel": "nomic-embed-text:latest",
+    "params": {
+      "seed": 42,
+      "num_predict": 2048,
+      "top_k": 40,
+      "top_p": 0.9,
+      "min_p": 0.05,
+      "num_ctx": 4096,
+      "temperature": 0.7,
+      "repeat_penalty": 1.1,
+      "repeat_last_n": 64,
+      "num_gpu": 33,
+      "stop": ""
+    },
+    "agentTerminalAccess": false,
+    "useEmulation": false
+  }
+}
